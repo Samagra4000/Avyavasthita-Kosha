@@ -106,7 +106,7 @@
 <body class="lang-sa">
 
   <section class="front">
-    <video id="bg-video" autoplay muted playsinline></video>
+   <video id="bg-video" autoplay muted loop playsinline></video>
     <div class="overlay"></div>
 
     <header>
@@ -144,26 +144,24 @@
     }
 
     // List your exact uploaded video filenames here
-    const videos = ['Video1.mp4', 'Video2.mp4', 'Video3.mp4'];
+   const videos = ['Video1.mp4', 'Video2.mp4', 'Video3.mp4'];
     const videoEl = document.getElementById('bg-video');
-    let current = Math.floor(Math.random() * videos.length);
 
-    function playNext() {
-      videoEl.style.opacity = 0;
-      setTimeout(() => {
-        current = (current + 1) % videos.length;
-        videoEl.src = videos[current];
-        videoEl.load();
-        videoEl.play().catch(() => {});
-        videoEl.style.opacity = 1;
-      }, 600);
+    function loadRandomVideo() {
+      const last = localStorage.getItem('lastVideo');
+      const choices = videos.length > 1 ? videos.filter(v => v !== last) : videos;
+      const picked = choices[Math.floor(Math.random() * choices.length)];
+      localStorage.setItem('lastVideo', picked);
+      videoEl.src = picked;
+      videoEl.load();
+      videoEl.play().catch(() => {});
     }
 
-    videoEl.addEventListener('ended', playNext);
+    loadRandomVideo();
 
-    // Load the first random video immediately
-    videoEl.src = videos[current];
-    videoEl.play().catch(() => {});
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) loadRandomVideo();
+    });
   </script>
 
 </body>
