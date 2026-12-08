@@ -8,6 +8,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+    }
     body {
       font-family: 'Noto Serif Devanagari', 'Noto Serif', Georgia, serif;
       background: #0a0f14;
@@ -15,11 +19,12 @@
       overflow-x: hidden;
     }
 
-    /* Full-screen video front */
+    /* Full-screen wave front */
     .front {
       position: relative;
       width: 100vw;
       height: 100vh;
+      scroll-snap-align: start;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -39,12 +44,11 @@
       opacity: 1;
       z-index: 1;
     }
-    /* Subtle dark tint so text stays readable over bright water */
     .overlay {
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      background: rgba(8, 12, 16, 0.38);
+      background: rgba(8, 12, 16, 0.35);
       z-index: 2;
     }
 
@@ -99,7 +103,105 @@
       text-align: center;
       font-size: 0.85rem;
       letter-spacing: 0.15em;
-      color: rgba(232, 230, 225, 0.55);
+    }
+    .scroll-cue a {
+      color: rgba(232, 230, 225, 0.65);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .scroll-cue a:hover {
+      color: #e8e6e1;
+    }
+
+    /* Full-screen Amarkantak Video Cover (Full Brightness) */
+    .amarkantak-cover {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      scroll-snap-align: start;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px 24px;
+    }
+    #amarkantak-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .amarkantak-title {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+    }
+    .amarkantak-title h2 {
+      font-size: 3rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.55);
+    }
+    .amarkantak-title p {
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      opacity: 0.92;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.55);
+    }
+    .sound-btn {
+      position: absolute;
+      bottom: 24px;
+      right: 28px;
+      z-index: 3;
+      font-family: inherit;
+      font-size: 0.8rem;
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Amarkantak Photos & Text Below */
+    .chapter {
+      scroll-snap-align: start;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 100px 28px 140px;
+    }
+    .entry {
+      margin-bottom: 110px;
+    }
+    .entry.left { max-width: 66%; margin-right: auto; }
+    .entry.right { max-width: 66%; margin-left: auto; }
+    .entry.wide { max-width: 100%; }
+    .entry.note { max-width: 540px; margin-left: auto; margin-right: auto; }
+    .entry img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 2px;
+    }
+    .entry figcaption, .entry.note p {
+      margin-top: 16px;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: rgba(232, 230, 225, 0.78);
+    }
+
+    @media (max-width: 700px) {
+      .front { padding: 24px 20px; }
+      .amarkantak-title h2 { font-size: 2.2rem; }
+      .amarkantak-title p { font-size: 1.05rem; }
+      .entry.left, .entry.right { max-width: 100%; }
+      .chapter { padding: 80px 20px 100px; }
     }
 
     /* Language visibility */
@@ -110,6 +212,7 @@
 </head>
 <body class="lang-sa">
 
+  <!-- 1. WAVE FRONT -->
   <section class="front">
     <video id="bg-video-1" class="bg-video active" muted playsinline></video>
     <video id="bg-video-2" class="bg-video" muted playsinline></video>
@@ -135,10 +238,59 @@
     </div>
 
     <div class="scroll-cue">
-      <span class="sa">↓ अधः</span>
-      <span class="hi">↓ नीचे</span>
-      <span class="en">↓ ENTER</span>
+      <a href="#amarkantak" id="enter-link">
+        <span class="sa">↓ अधः</span>
+        <span class="hi">↓ नीचे</span>
+        <span class="en">↓ ENTER</span>
+      </a>
     </div>
+  </section>
+
+  <!-- 2. AMARKANTAK FULL-SCREEN VIDEO COVER -->
+  <section id="amarkantak" class="amarkantak-cover">
+    <video id="amarkantak-video" src="Video4.mp4" loop playsinline></video>
+
+    <div class="amarkantak-title">
+      <h2>
+        <span class="sa">अमरकण्टकम्</span>
+        <span class="hi">अमरकंटक</span>
+        <span class="en">Amarkantak</span>
+      </h2>
+      <p>
+        <span class="sa">अनायासस्थितयः</span>
+        <span class="hi">अनायास स्थितियाँ</span>
+        <span class="en">Found Situations</span>
+      </p>
+    </div>
+
+    <button id="sound-toggle" class="sound-btn" onclick="toggleSound()">Sound: On</button>
+  </section>
+
+  <!-- 3. AMARKANTAK PHOTOS & NOTES -->
+  <section class="chapter">
+    <figure class="entry left">
+      <img src="amarkantak1.jpg" alt="Amarkantak">
+      <figcaption>
+        <span class="sa">अत्र प्रथमचित्रस्य टिप्पणी लिखतु।</span>
+        <span class="hi">यहाँ पहली तस्वीर के बारे में लिखें।</span>
+        <span class="en">Write your note for the first photo here.</span>
+      </figcaption>
+    </figure>
+
+    <div class="entry note">
+      <p class="sa">अत्र केवलं लेखः वा अनुभवः वा।</p>
+      <p class="hi">यहाँ सिर्फ़ कोई बात, दृश्य या अनुभव जो तस्वीर के बिना भी पूरा हो।</p>
+      <p class="en">A standalone note or observation that doesn't need a photograph.</p>
+    </div>
+
+    <figure class="entry right">
+      <img src="amarkantak2.jpg" alt="Amarkantak">
+      <figcaption>
+        <span class="sa">द्वितीयचित्रस्य टिप्पणी।</span>
+        <span class="hi">दूसरी तस्वीर की टिप्पणी।</span>
+        <span class="en">Note for the second photo.</span>
+      </figcaption>
+    </figure>
   </section>
 
   <script>
@@ -149,6 +301,7 @@
       });
     }
 
+    // --- Wave Front Crossfade ---
     const videos = ['Video1.mp4', 'Video2.mp4', 'Video3.mp4'];
     const v1 = document.getElementById('bg-video-1');
     const v2 = document.getElementById('bg-video-2');
@@ -206,6 +359,44 @@
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) loadRandomVideo();
     });
+
+    // --- Amarkantak Video & Audio Control ---
+    const amarVid = document.getElementById('amarkantak-video');
+    const soundBtn = document.getElementById('sound-toggle');
+
+    function updateSoundBtn() {
+      soundBtn.textContent = amarVid.muted ? 'Sound: Off (Tap)' : 'Sound: On';
+    }
+
+    function toggleSound() {
+      amarVid.muted = !amarVid.muted;
+      amarVid.play().catch(() => {});
+      updateSoundBtn();
+    }
+
+    // Clicking ENTER unlocks audio immediately
+    document.getElementById('enter-link').addEventListener('click', () => {
+      amarVid.muted = false;
+      amarVid.play().catch(() => {});
+      updateSoundBtn();
+    });
+
+    // Play with sound when Amarkantak pops into view; pause when leaving
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          amarVid.muted = false;
+          amarVid.play().catch(() => {
+            amarVid.muted = true;
+            amarVid.play().catch(() => {});
+          }).finally(updateSoundBtn);
+        } else {
+          amarVid.pause();
+        }
+      });
+    }, { threshold: 0.55 });
+
+    observer.observe(document.getElementById('amarkantak'));
   </script>
 
 </body>
