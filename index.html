@@ -45,16 +45,18 @@
       color: #faf9f6;
       border-color: #222;
     }
-    .hi, .en { display: none; }
+    body.lang-sa .hi, body.lang-sa .en { display: none; }
+    body.lang-hi .sa, body.lang-hi .en { display: none; }
+    body.lang-en .sa, body.lang-en .hi { display: none; }
   </style>
 </head>
-<body>
+<body class="lang-sa">
 
   <header>
     <div>
       <h1 style="margin: 0;">
         <span class="sa">अव्यवस्थितकोशः</span>
-        <span class="hi">अव्यवस्थित कोष</span>
+        <span class="hi">अव्यवस्थित कोश</span>
         <span class="en">Avyavasthita Kosha</span>
       </h1>
     </div>
@@ -73,10 +75,8 @@
 
   <script>
     function setLang(lang) {
+      document.body.className = 'lang-' + lang;
       ['sa', 'hi', 'en'].forEach(l => {
-        document.querySelectorAll('.' + l).forEach(el => {
-          el.style.display = (l === lang) ? '' : 'none';
-        });
         document.getElementById('btn-' + l).classList.toggle('active', l === lang);
       });
     }
