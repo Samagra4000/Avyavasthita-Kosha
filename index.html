@@ -26,13 +26,18 @@
       justify-content: space-between;
       padding: 30px 40px;
     }
-    #bg-video {
+    .bg-video {
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
       object-fit: cover;
       z-index: 0;
-      transition: opacity 0.8s ease;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+    .bg-video.active {
+      opacity: 1;
+      z-index: 1;
     }
     /* Subtle dark tint so text stays readable over bright water */
     .overlay {
@@ -40,12 +45,12 @@
       top: 0; left: 0;
       width: 100%; height: 100%;
       background: rgba(8, 12, 16, 0.38);
-      z-index: 1;
+      z-index: 2;
     }
 
     header, .center-text, .scroll-cue {
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
     header {
       display: flex;
@@ -106,7 +111,8 @@
 <body class="lang-sa">
 
   <section class="front">
-   <video id="bg-video" autoplay muted loop playsinline></video>
+    <video id="bg-video-1" class="bg-video active" muted playsinline></video>
+    <video id="bg-video-2" class="bg-video" muted playsinline></video>
     <div class="overlay"></div>
 
     <header>
@@ -143,18 +149,56 @@
       });
     }
 
-    // List your exact uploaded video filenames here
-   const videos = ['Video1.mp4', 'Video2.mp4', 'Video3.mp4'];
-    const videoEl = document.getElementById('bg-video');
+    const videos = ['Video1.mp4', 'Video2.mp4', 'Video3.mp4'];
+    const v1 = document.getElementById('bg-video-1');
+    const v2 = document.getElementById('bg-video-2');
+    const FADE_SEC = 1.5;
+
+    let active = v1;
+    let standby = v2;
+    let isFading = false;
+
+    function handleTimeUpdate() {
+      if (isFading || !active.duration) return;
+      if (active.duration - active.currentTime <= FADE_SEC) {
+        isFading = true;
+        standby.currentTime = 0;
+        standby.play().catch(() => {});
+        standby.classList.add('active');
+        active.classList.remove('active');
+
+        const oldActive = active;
+        active = standby;
+        standby = oldActive;
+
+        setTimeout(() => {
+          standby.pause();
+          isFading = false;
+        }, FADE_SEC * 1000);
+      }
+    }
+
+    v1.addEventListener('timeupdate', () => { if (active === v1) handleTimeUpdate(); });
+    v2.addEventListener('timeupdate', () => { if (active === v2) handleTimeUpdate(); });
 
     function loadRandomVideo() {
       const last = localStorage.getItem('lastVideo');
       const choices = videos.length > 1 ? videos.filter(v => v !== last) : videos;
       const picked = choices[Math.floor(Math.random() * choices.length)];
       localStorage.setItem('lastVideo', picked);
-      videoEl.src = picked;
-      videoEl.load();
-      videoEl.play().catch(() => {});
+
+      isFading = false;
+      active = v1;
+      standby = v2;
+
+      v1.src = picked;
+      v2.src = picked;
+      v1.load();
+      v2.load();
+
+      v1.classList.add('active');
+      v2.classList.remove('active');
+      v1.play().catch(() => {});
     }
 
     loadRandomVideo();
