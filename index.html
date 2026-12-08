@@ -7,24 +7,49 @@
   <title>अव्यवस्थितकोशः | Avyavasthita Kosha</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Noto Serif Devanagari', 'Noto Serif', Georgia, serif;
-      max-width: 680px;
-      margin: 50px auto;
-      padding: 0 20px;
-      background: #faf9f6;
-      color: #222;
-      line-height: 1.8;
+      background: #0a0f14;
+      color: #e8e6e1;
+      overflow-x: hidden;
+    }
+
+    /* Full-screen video front */
+    .front {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px 40px;
+    }
+    #bg-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: opacity 0.8s ease;
+    }
+    /* Subtle dark tint so text stays readable over bright water */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(8, 12, 16, 0.38);
+      z-index: 1;
+    }
+
+    header, .center-text, .scroll-cue {
+      position: relative;
+      z-index: 2;
     }
     header {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 15px;
-      margin-bottom: 40px;
+      justify-content: flex-end;
     }
     .lang-toggle {
       display: flex;
@@ -32,19 +57,47 @@
     }
     .lang-toggle button {
       font-family: inherit;
-      font-size: 0.9rem;
-      background: none;
-      border: 1px solid #bbb;
+      font-size: 0.85rem;
+      background: rgba(10, 15, 20, 0.45);
+      border: 1px solid rgba(232, 230, 225, 0.25);
       padding: 4px 10px;
       cursor: pointer;
-      color: #444;
+      color: #c9c7c1;
       border-radius: 4px;
+      backdrop-filter: blur(4px);
     }
     .lang-toggle button.active {
-      background: #222;
-      color: #faf9f6;
-      border-color: #222;
+      background: #e8e6e1;
+      color: #0a0f14;
+      border-color: #e8e6e1;
     }
+
+    .center-text {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .center-text h1 {
+      font-size: 2.4rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.7);
+    }
+    .center-text p {
+      font-size: 1.05rem;
+      color: rgba(232, 230, 225, 0.82);
+      text-shadow: 0 1px 12px rgba(0,0,0,0.7);
+    }
+
+    .scroll-cue {
+      text-align: center;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: rgba(232, 230, 225, 0.55);
+    }
+
+    /* Language visibility */
     body.lang-sa .hi, body.lang-sa .en { display: none; }
     body.lang-hi .sa, body.lang-hi .en { display: none; }
     body.lang-en .sa, body.lang-en .hi { display: none; }
@@ -52,26 +105,35 @@
 </head>
 <body class="lang-sa">
 
-  <header>
-    <div>
-      <h1 style="margin: 0;">
+  <section class="front">
+    <video id="bg-video" autoplay muted playsinline></video>
+    <div class="overlay"></div>
+
+    <header>
+      <div class="lang-toggle">
+        <button id="btn-sa" class="active" onclick="setLang('sa')">संस्कृतम्</button>
+        <button id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <div class="center-text">
+      <h1>
         <span class="sa">अव्यवस्थितकोशः</span>
         <span class="hi">अव्यवस्थित कोश</span>
         <span class="en">Avyavasthita Kosha</span>
       </h1>
+      <p class="sa">चित्राणि, टिप्पण्यः, गीतानि च — एकः शान्तः कोष्ठः।</p>
+      <p class="hi">तस्वीरें, टिप्पणियाँ और गीत — एक शांत कोना।</p>
+      <p class="en">A quiet corner for photos, notes, and songs.</p>
     </div>
-    <div class="lang-toggle">
-      <button id="btn-sa" class="active" onclick="setLang('sa')">संस्कृतम्</button>
-      <button id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
-      <button id="btn-en" onclick="setLang('en')">English</button>
-    </div>
-  </header>
 
-  <main>
-    <p class="sa">चित्राणि, टिप्पण्यः, गीतानि च — एकः शान्तः कोष्ठः।</p>
-    <p class="hi">तस्वीरें, टिप्पणियाँ और गीत — एक शांत कोना।</p>
-    <p class="en">A quiet corner for photos, notes, and songs.</p>
-  </main>
+    <div class="scroll-cue">
+      <span class="sa">↓ अधः</span>
+      <span class="hi">↓ नीचे</span>
+      <span class="en">↓ ENTER</span>
+    </div>
+  </section>
 
   <script>
     function setLang(lang) {
@@ -80,6 +142,28 @@
         document.getElementById('btn-' + l).classList.toggle('active', l === lang);
       });
     }
+
+    // List your exact uploaded video filenames here
+    const videos = ['video1.mp4', 'video2.mp4', 'video3.mp4'];
+    const videoEl = document.getElementById('bg-video');
+    let current = Math.floor(Math.random() * videos.length);
+
+    function playNext() {
+      videoEl.style.opacity = 0;
+      setTimeout(() => {
+        current = (current + 1) % videos.length;
+        videoEl.src = videos[current];
+        videoEl.load();
+        videoEl.play().catch(() => {});
+        videoEl.style.opacity = 1;
+      }, 600);
+    }
+
+    videoEl.addEventListener('ended', playNext);
+
+    // Load the first random video immediately
+    videoEl.src = videos[current];
+    videoEl.play().catch(() => {});
   </script>
 
 </body>
